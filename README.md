@@ -1,0 +1,111 @@
+# Dorm dresser
+
+An adjustable university dorm dresser for Blender, in oak with a laminate top, five kinds of drawer front and drawers that open.
+
+![An oak dorm dresser with two of its three drawers open](images/preview.jpg)
+
+- **Every drawer opens** on its own metal slides, with dovetailed corners inside
+- **Five kinds of front:** sloped top edge, grooves, scoops, wire pulls or wooden knobs
+- **Two kinds of slide:** ball bearings that open all the way, or simpler rollers
+- **Adjustable:** size, number of drawers and colours
+- **Every piece is separate:** top, edging, sides, rails, back, drawers, slides, handles and feet
+- **Three detail levels:** for 4K close-ups, normal shots and backgrounds
+- **CC0:** free for anything, with no credit needed
+
+## Quick start
+
+The materials come from other repositories, so those folders have to sit beside this one. This gets everything, at the right versions:
+
+```
+git clone https://github.com/StoryUniverseStudio/asset-format
+git clone https://github.com/StoryUniverseStudio/dorm-dresser
+python3 asset-format/asset_tool.py fetch dorm-dresser
+```
+
+Then append the collection with the dresser's name from the file you need. Each dresser has Hero, Standard and Background files, such as `Dorm dresser open - Standard.blend`.
+
+| Dresser | What's different | Faces: Hero, Standard, Background |
+|---|---|---|
+| Dorm dresser | Three drawers with sloped top edges | 792,000, 82,000, 1,800 |
+| Dorm dresser open | Two drawers part-way out | 792,000, 82,000, 1,800 |
+| Dorm dresser with grooves | Grooves that stop short of the ends | 792,000, 82,000, 1,800 |
+| Dorm dresser with scoops | Honey oak, maple top | 792,000, 82,000, 1,800 |
+| Dorm dresser with pulls | Honey oak, grey top | 838,000, 86,000, 2,300 |
+| Dorm dresser with knobs | Brown oak | 895,000, 85,000, 2,300 |
+| Dorm dresser tall | 102 cm (40 in) high, five drawers | 1,104,000, 123,000, 2,800 |
+
+They're 76 cm wide, 51 cm deep and, apart from the tall one, 76 cm high (30 × 20 × 30 in). They all have ball-bearing slides. Move or turn one with its **Dorm dresser** empty, which is at floor level. Made and tested in Blender 5.3. Older versions haven't been tested.
+
+![The five kinds of drawer front](images/fronts.jpg)
+
+![The tall one, with five drawers](images/tall.jpg)
+
+## Changing it
+
+Open `Dorm dresser.blend`, select the **Dorm dresser** empty and change its custom properties:
+
+| Setting | What it does | Range |
+|---|---|---|
+| Width, Depth, Height | The size | 0.50 to 1.22 m, 0.40 to 0.80 m, 0.45 to 1.25 m |
+| Drawers | All the same size | 2 to 6 |
+| Drawer 1 open to Drawer 6 open | How far each one is out, counted from the top | 0 to 0.70 m |
+| Drawer fronts | 0 sloped top edge, 1 grooves, 2 scoops, 3 wire pulls, 4 wooden knobs | 0 to 4 |
+| Slides | 0 has ball bearings, 1 has rollers | 0 or 1 |
+| Wood colour | Light, honey or brown | 0 to 2 |
+| Top finish | Light oak, brown oak, maple, white, grey or black | 0 to 5 |
+| Wear | Knocks and rubbed edges | 0 to 1 |
+
+- **A low dresser has room for fewer drawers,** so a high number may give you less than you asked for.
+- **Drawers stop** before they'd come off. With rollers, that's about 9 cm sooner.
+
+![Close-up of an open drawer and its slides](images/close-up.jpg)
+
+## Where the design comes from
+
+It's a common type of American university dresser. The size and the way it's built follow published university furniture lists and standards. The top's thickness, the handles and other details are estimates, and it isn't a copy of any maker's dresser.
+
+## What it's made from
+
+| Part | Repository |
+|---|---|
+| Drawers | [Drawer](https://github.com/StoryUniverseStudio/drawer) |
+| Slides | [Ball slide](https://github.com/StoryUniverseStudio/ball-slide) and [Drawer slide](https://github.com/StoryUniverseStudio/drawer-slide) |
+| Top, edging, sides, rails and back | [Sawn board](https://github.com/StoryUniverseStudio/sawn-board) |
+| Wire pulls | [Metal bar](https://github.com/StoryUniverseStudio/metal-bar) |
+| Knobs | [Turned part](https://github.com/StoryUniverseStudio/turned-part) |
+| Feet | [Metal fastener](https://github.com/StoryUniverseStudio/metal-fastener) |
+| Wood | [Varnished oak](https://github.com/StoryUniverseStudio/wood-oak-varnished) |
+| Laminate and plastic edging | [Laminate](https://github.com/StoryUniverseStudio/laminate) |
+| Metal of the ball-bearing slides | [Zinc-plated steel](https://github.com/StoryUniverseStudio/zinc-plated-steel) |
+| Coating on the roller slides and pulls, and the plastic parts | [Powder coat](https://github.com/StoryUniverseStudio/powder-coat) |
+
+## Rebuilding it
+
+`python3 asset-format/asset_tool.py fetch dorm-dresser --build` gets everything needed. Then, from this folder, run:
+
+```
+blender -b --factory-startup --python-exit-code 1 -P source/build.py
+```
+
+Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and other details are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
+
+## Textures
+
+None. Nothing here uses any image files.
+
+[Dorm desk](https://github.com/StoryUniverseStudio/dorm-desk) and [Dorm chair](https://github.com/StoryUniverseStudio/dorm-chair) are made to go with it.
+
+## Made with AI assistance
+
+This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https://www.anthropic.com/) (model ID `claude-opus-5-6`) in [Claude Code](https://claude.com/claude-code).
+
+- **What the AI did:** wrote the Blender Python scripts that generate the models and materials, rendered the previews and wrote this readme.
+- **What a person did:** directed the work, set the quality target and reviewed the results.
+
+## Licence
+
+[CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). You can copy, change and use this for anything, including commercial work, without asking or giving credit. The full text is in [LICENSE](LICENSE).
+
+## Versions
+
+- **1.0.0:** first version

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "dorm-dresser",
+  "title": "Dorm dresser",
+  "description": "An adjustable university dorm dresser for Blender, in oak with a laminate top, five kinds of drawer front and drawers that open.",
+  "version": "1.0.0",
+  "type": "assembly",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/dorm-dresser",
+  "tags": [
+    "2000s",
+    "bedroom",
+    "college",
+    "dorm",
+    "drawer",
+    "dresser",
+    "furniture",
+    "modern",
+    "oak"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  },
+  "dependencies": {
+    "open": {
+      "StoryUniverseStudio/laminate": "1.0.0",
+      "StoryUniverseStudio/powder-coat": "1.0.0",
+      "StoryUniverseStudio/wood-oak-varnished": "1.0.0",
+      "StoryUniverseStudio/zinc-plated-steel": "1.0.0"
+    },
+    "build": {
+      "StoryUniverseStudio/ball-slide": "1.0.0",
+      "StoryUniverseStudio/drawer": "1.1.0",
+      "StoryUniverseStudio/drawer-slide": "1.0.0",
+      "StoryUniverseStudio/laminate": "1.0.0",
+      "StoryUniverseStudio/metal-bar": "1.0.2",
+      "StoryUniverseStudio/metal-fastener": "1.0.3",
+      "StoryUniverseStudio/powder-coat": "1.0.0",
+      "StoryUniverseStudio/sawn-board": "1.0.0",
+      "StoryUniverseStudio/turned-part": "1.0.0",
+      "StoryUniverseStudio/wood-oak-varnished": "1.0.0",
+      "StoryUniverseStudio/zinc-plated-steel": "1.0.0"
+    }
+  }
+}
