@@ -1,32 +1,27 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.3.0/asset.schema.json",
   "schema": 1,
   "name": "dorm-dresser",
   "title": "Dorm dresser",
   "description": "An adjustable university dorm dresser for Blender, in oak with a laminate top, five kinds of drawer front and drawers that open.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "assembly",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/dorm-dresser",
-  "tags": [
-    "2000s",
-    "bedroom",
-    "college",
-    "dorm",
-    "drawer",
-    "dresser",
-    "furniture",
-    "modern",
-    "oak"
-  ],
+  "tags": ["2000s", "bedroom", "college", "dorm", "drawer", "dresser", "furniture", "modern", "oak"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
-  },
+  "blender": {"tested": "5.3"},
   "dependencies": {
     "open": {
+      "StoryUniverseStudio/ball-slide": "1.0.0",
+      "StoryUniverseStudio/drawer": "1.1.0",
+      "StoryUniverseStudio/drawer-slide": "1.0.0",
       "StoryUniverseStudio/laminate": "1.0.0",
-      "StoryUniverseStudio/powder-coat": "1.0.0",
+      "StoryUniverseStudio/metal-bar": "1.0.2",
+      "StoryUniverseStudio/metal-fastener": "1.0.3",
+      "StoryUniverseStudio/powder-coat": "1.1.0",
+      "StoryUniverseStudio/sawn-board": "1.0.0",
+      "StoryUniverseStudio/turned-part": "1.0.0",
       "StoryUniverseStudio/wood-oak-varnished": "1.0.0",
       "StoryUniverseStudio/zinc-plated-steel": "1.0.0"
     },
@@ -37,11 +32,217 @@
       "StoryUniverseStudio/laminate": "1.0.0",
       "StoryUniverseStudio/metal-bar": "1.0.2",
       "StoryUniverseStudio/metal-fastener": "1.0.3",
-      "StoryUniverseStudio/powder-coat": "1.0.0",
+      "StoryUniverseStudio/powder-coat": "1.1.0",
       "StoryUniverseStudio/sawn-board": "1.0.0",
       "StoryUniverseStudio/turned-part": "1.0.0",
       "StoryUniverseStudio/wood-oak-varnished": "1.0.0",
       "StoryUniverseStudio/zinc-plated-steel": "1.0.0"
     }
+  },
+  "interface": {
+    "offers": [
+      {
+        "name": "Dorm dresser",
+        "kind": "collection",
+        "file": "Dorm dresser.blend",
+        "settings": [
+          {
+            "name": "Width",
+            "type": "number",
+            "unit": "m",
+            "default": 0.762,
+            "min": 0.5,
+            "max": 1.22,
+            "description": "30 inches is a usual size"
+          },
+          {"name": "Depth", "type": "number", "unit": "m", "default": 0.508, "min": 0.4, "max": 0.8},
+          {"name": "Height", "type": "number", "unit": "m", "default": 0.762, "min": 0.45, "max": 1.25},
+          {
+            "name": "Drawers",
+            "type": "integer",
+            "default": 3,
+            "min": 2,
+            "max": 6,
+            "description": "All the same size. A low dresser has room for fewer"
+          },
+          {
+            "name": "Drawer 1 open",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 0.7,
+            "description": "Counted from the top"
+          },
+          {
+            "name": "Drawer 2 open",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 0.7,
+            "description": "Counted from the top"
+          },
+          {
+            "name": "Drawer 3 open",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 0.7,
+            "description": "Counted from the top"
+          },
+          {
+            "name": "Drawer 4 open",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 0.7,
+            "description": "Counted from the top"
+          },
+          {
+            "name": "Drawer 5 open",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 0.7,
+            "description": "Counted from the top"
+          },
+          {
+            "name": "Drawer 6 open",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 0.7,
+            "description": "Counted from the top"
+          },
+          {
+            "name": "Drawer fronts",
+            "type": "integer",
+            "default": 0,
+            "min": 0,
+            "max": 4,
+            "description": "0 has a finger groove along the whole top edge, 1 has grooves top and bottom that stop short of the ends, 2 has a scoop, 3 has wire pulls and 4 has wooden knobs"
+          },
+          {
+            "name": "Slides",
+            "type": "integer",
+            "default": 0,
+            "min": 0,
+            "max": 1,
+            "description": "0 has ball bearings and opens all the way, 1 has rollers and opens most of the way"
+          },
+          {"name": "Wood colour", "type": "integer", "default": 0, "min": 0, "max": 2, "description": "0 light, 1 honey, 2 brown"},
+          {
+            "name": "Top finish",
+            "type": "integer",
+            "default": 0,
+            "min": 0,
+            "max": 5,
+            "description": "0 light oak, 1 brown oak, 2 maple, 3 white, 4 grey, 5 black"
+          },
+          {
+            "name": "Wear",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.35,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Knocks and rubbed edges"
+          },
+          {"name": "Shown", "type": "integer", "default": 1, "min": 0, "max": 1, "description": "0 hides all of it"}
+        ]
+      }
+    ],
+    "ready_made": [
+      {"file": "Dorm dresser - Hero.blend", "level": "Hero", "items": [{"name": "Dorm dresser", "size": [0.762, 0.508, 0.762]}]},
+      {"file": "Dorm dresser - Standard.blend", "level": "Standard", "items": [{"name": "Dorm dresser", "size": [0.762, 0.508, 0.762]}]},
+      {"file": "Dorm dresser open - Hero.blend", "level": "Hero", "items": [{"name": "Dorm dresser open", "size": [0.762, 0.8552, 0.762]}]},
+      {"file": "Dorm dresser tall - Hero.blend", "level": "Hero", "items": [{"name": "Dorm dresser tall", "size": [0.762, 0.508, 1.016]}]},
+      {"file": "Dorm dresser - Background.blend", "level": "Background", "items": [{"name": "Dorm dresser", "size": [0.762, 0.508, 0.762]}]},
+      {
+        "file": "Dorm dresser open - Standard.blend",
+        "level": "Standard",
+        "items": [{"name": "Dorm dresser open", "size": [0.762, 0.8552, 0.762]}]
+      },
+      {
+        "file": "Dorm dresser tall - Standard.blend",
+        "level": "Standard",
+        "items": [{"name": "Dorm dresser tall", "size": [0.762, 0.508, 1.016]}]
+      },
+      {
+        "file": "Dorm dresser open - Background.blend",
+        "level": "Background",
+        "items": [{"name": "Dorm dresser open", "size": [0.762, 0.8552, 0.762]}]
+      },
+      {
+        "file": "Dorm dresser tall - Background.blend",
+        "level": "Background",
+        "items": [{"name": "Dorm dresser tall", "size": [0.762, 0.508, 1.016]}]
+      },
+      {
+        "file": "Dorm dresser with knobs - Hero.blend",
+        "level": "Hero",
+        "items": [{"name": "Dorm dresser with knobs", "size": [0.762, 0.5218, 0.762]}]
+      },
+      {
+        "file": "Dorm dresser with pulls - Hero.blend",
+        "level": "Hero",
+        "items": [{"name": "Dorm dresser with pulls", "size": [0.762, 0.5292, 0.762]}]
+      },
+      {
+        "file": "Dorm dresser with scoops - Hero.blend",
+        "level": "Hero",
+        "items": [{"name": "Dorm dresser with scoops", "size": [0.762, 0.508, 0.762]}]
+      },
+      {
+        "file": "Dorm dresser with grooves - Hero.blend",
+        "level": "Hero",
+        "items": [{"name": "Dorm dresser with grooves", "size": [0.762, 0.508, 0.762]}]
+      },
+      {
+        "file": "Dorm dresser with knobs - Standard.blend",
+        "level": "Standard",
+        "items": [{"name": "Dorm dresser with knobs", "size": [0.762, 0.5218, 0.762]}]
+      },
+      {
+        "file": "Dorm dresser with pulls - Standard.blend",
+        "level": "Standard",
+        "items": [{"name": "Dorm dresser with pulls", "size": [0.762, 0.5291, 0.762]}]
+      },
+      {
+        "file": "Dorm dresser with scoops - Standard.blend",
+        "level": "Standard",
+        "items": [{"name": "Dorm dresser with scoops", "size": [0.762, 0.508, 0.762]}]
+      },
+      {
+        "file": "Dorm dresser with grooves - Standard.blend",
+        "level": "Standard",
+        "items": [{"name": "Dorm dresser with grooves", "size": [0.762, 0.508, 0.762]}]
+      },
+      {
+        "file": "Dorm dresser with knobs - Background.blend",
+        "level": "Background",
+        "items": [{"name": "Dorm dresser with knobs", "size": [0.762, 0.5218, 0.762]}]
+      },
+      {
+        "file": "Dorm dresser with pulls - Background.blend",
+        "level": "Background",
+        "items": [{"name": "Dorm dresser with pulls", "size": [0.762, 0.5291, 0.762]}]
+      },
+      {
+        "file": "Dorm dresser with scoops - Background.blend",
+        "level": "Background",
+        "items": [{"name": "Dorm dresser with scoops", "size": [0.762, 0.508, 0.762]}]
+      },
+      {
+        "file": "Dorm dresser with grooves - Background.blend",
+        "level": "Background",
+        "items": [{"name": "Dorm dresser with grooves", "size": [0.762, 0.508, 0.762]}]
+      }
+    ]
   }
 }
