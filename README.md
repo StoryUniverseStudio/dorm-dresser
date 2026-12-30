@@ -39,10 +39,10 @@ Open `Dorm dresser.blend`, select the **Dorm dresser** empty and change its cust
 | Width, Depth, Height | The size | 0.50 to 1.22 m, 0.40 to 0.80 m, 0.45 to 1.25 m |
 | Drawers | All the same size | 2 to 6 |
 | Drawer 1 open to Drawer 6 open | How far each one is out, counted from the top | 0 to 0.70 m |
-| Drawer fronts | 0 sloped top edge, 1 grooves, 2 scoops, 3 wire pulls, 4 wooden knobs | 0 to 4 |
-| Slides | 0 has ball bearings, 1 has rollers | 0 or 1 |
-| Wood colour | Light, honey or brown | 0 to 2 |
-| Top finish | Light oak, brown oak, maple, white, grey or black | 0 to 5 |
+| Drawer fronts | How the drawers are pulled open | 0 finger groove, 1 short grooves, 2 scoop, 3 wire pulls, 4 wooden knobs |
+| Slides | Ball bearings open all the way, and rollers most of the way | 0 ball bearings, 1 rollers |
+| Wood colour | The stain on the oak | 0 light, 1 honey, 2 brown |
+| Top finish | The laminate on top | 0 light oak, 1 brown oak, 2 maple, 3 white, 4 grey, 5 black |
 | Wear | Knocks and rubbed edges | 0 to 1 |
 
 - **A low dresser has room for fewer drawers,** so a high number may give you less than you asked for.
@@ -117,6 +117,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **2.1.0:** the recipe says where each part comes from. The tooltip of a setting with a fixed set of choices now lists them. Ready-made versions built from it record how far each moving part can go. It looks and works the same as before
 - **2.0.0:** now built from a recipe, `Dorm dresser.json`, instead of its own scripts. The ready-made files are no longer stored here, because the recipe can build them. The adjustable dresser looks and works the same. The old files and scripts are in version 1.1.0
 - **1.1.0:** links to its parts instead of holding copies, so it needs their folders beside it too. Settings can now be changed where it is linked into another file. New **Shown** setting, which hides everything. It looks the same as before
 - **1.0.0:** first version
