@@ -1,0 +1,1092 @@
+{
+  "recipe": 1,
+  "name": "Dorm dresser",
+  "size": 0.3,
+  "controls": [
+    {"name": "Width", "as": "W", "default": 0.762, "min": 0.5, "max": 1.22, "unit": "m", "about": "30 inches is a usual size"},
+    {"name": "Depth", "as": "D", "default": 0.508, "min": 0.4, "max": 0.8, "unit": "m"},
+    {"name": "Height", "as": "H", "default": 0.762, "min": 0.45, "max": 1.25, "unit": "m"},
+    {"name": "Drawers", "as": "N", "default": 3, "min": 2, "max": 6, "about": "All the same size. A low dresser has room for fewer"},
+    {"name": "Drawer 1 open", "as": "O1", "default": 0.0, "min": 0, "max": 0.7, "unit": "m", "about": "Counted from the top"},
+    {"name": "Drawer 2 open", "as": "O2", "default": 0.0, "min": 0, "max": 0.7, "unit": "m", "about": "Counted from the top"},
+    {"name": "Drawer 3 open", "as": "O3", "default": 0.0, "min": 0, "max": 0.7, "unit": "m", "about": "Counted from the top"},
+    {"name": "Drawer 4 open", "as": "O4", "default": 0.0, "min": 0, "max": 0.7, "unit": "m", "about": "Counted from the top"},
+    {"name": "Drawer 5 open", "as": "O5", "default": 0.0, "min": 0, "max": 0.7, "unit": "m", "about": "Counted from the top"},
+    {"name": "Drawer 6 open", "as": "O6", "default": 0.0, "min": 0, "max": 0.7, "unit": "m", "about": "Counted from the top"},
+    {
+      "name": "Drawer fronts",
+      "as": "F",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "about": "0 has a finger groove along the whole top edge, 1 has grooves top and bottom that stop short of the ends, 2 has a scoop, 3 has wire pulls and 4 has wooden knobs"
+    },
+    {
+      "name": "Slides",
+      "as": "S",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "about": "0 has ball bearings and opens all the way, 1 has rollers and opens most of the way"
+    },
+    {"name": "Wood colour", "as": "C", "default": 0, "min": 0, "max": 2, "about": "0 light, 1 honey, 2 brown"},
+    {
+      "name": "Top finish",
+      "as": "T",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "about": "0 light oak, 1 brown oak, 2 maple, 3 white, 4 grey, 5 black"
+    },
+    {"name": "Wear", "as": "A", "default": 0.35, "min": 0, "max": 1, "unit": "share", "about": "Knocks and rubbed edges"}
+  ],
+  "worked_out": {
+    "OX": "=W/2-0.01",
+    "FY": "=0.012-D/2",
+    "RY": "=D/2-0.01-0.002",
+    "UZ": "=H-0.029",
+    "CN": "=min(N, floor((UZ-0.072)/0.1-0.5+0.5))",
+    "UH": "=(UZ-0.072)/CN",
+    "DL": "=RY-FY-0.04",
+    "HW": "=(OX-0.0205)*2",
+    "RL": "=DL-0.019-0.012",
+    "RC": "=RL-0.01 if S<1 else RL-0.1"
+  },
+  "parts": {
+    "Sawn board": "sawn-board/Sawn board",
+    "Metal fastener": "metal-fastener/Metal fastener",
+    "Drawer": "drawer/Drawer",
+    "Ball slide": "ball-slide/Ball slide",
+    "Drawer slide": "drawer-slide/Drawer slide",
+    "Metal bar": "metal-bar/Metal bar",
+    "Turned part": "turned-part/Turned part"
+  },
+  "materials": {
+    "Light oak laminate": "laminate/Laminate",
+    "Brown oak laminate": "laminate/Laminate",
+    "Maple laminate": "laminate/Laminate",
+    "White laminate": "laminate/Laminate",
+    "Grey laminate": "laminate/Laminate",
+    "Black laminate": "laminate/Laminate",
+    "Light oak edging": "laminate/Laminate",
+    "Brown edging": "laminate/Laminate",
+    "Black edging": "laminate/Laminate",
+    "Light oak": "wood-oak-varnished/Varnished oak",
+    "Honey oak": "wood-oak-varnished/Varnished oak",
+    "Brown oak": "wood-oak-varnished/Varnished oak",
+    "Light oak end grain": "wood-oak-varnished/Varnished oak",
+    "Honey oak end grain": "wood-oak-varnished/Varnished oak",
+    "Brown oak end grain": "wood-oak-varnished/Varnished oak",
+    "Black textured powder coat": "powder-coat/Powder coat",
+    "Zinc-plated steel": "zinc-plated-steel/Zinc-plated steel",
+    "White powder coat": "powder-coat/Powder coat",
+    "Black powder coat": "powder-coat/Powder coat"
+  },
+  "curves": {"Drawer knob": {"from": "turned-part/Turned part"}},
+  "pieces": [
+    {
+      "name": "top",
+      "at": ["=0.003-W/2", 0, "=UZ+0.0145"],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 5,
+        "Length 1": "=W-0.006",
+        "Width": "=D-0.006",
+        "Thickness": 0.029,
+        "Edge radius": 0.0003,
+        "Edge wear": "=A*0.3",
+        "Knocks": 0
+      },
+      "materials": {
+        "Wood": {
+          "choose": "=T",
+          "from": ["Light oak laminate", "Brown oak laminate", "Maple laminate", "White laminate", "Grey laminate", "Black laminate"]
+        },
+        "End grain": {
+          "choose": "=T",
+          "from": ["Light oak laminate", "Brown oak laminate", "Maple laminate", "White laminate", "Grey laminate", "Black laminate"]
+        }
+      }
+    },
+    {
+      "name": "top front edging",
+      "at": ["=-W/2", "=-(D/2-0.0015)", "=UZ+0.0145"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 1.5,
+        "Length 1": "=W",
+        "Width": 0.029,
+        "Thickness": 0.003,
+        "Edge radius": 0.0012,
+        "Edge wear": "=A*0.5",
+        "Knocks": "=A*0.3"
+      },
+      "materials": {
+        "Wood": {"choose": "=T", "from": ["Light oak edging", "Brown edging", "Light oak edging", "Black edging", "Black edging", "Black edging"]},
+        "End grain": {"choose": "=T", "from": ["Light oak edging", "Brown edging", "Light oak edging", "Black edging", "Black edging", "Black edging"]}
+      }
+    },
+    {
+      "name": "top back edging",
+      "at": ["=-W/2", "=D/2-0.0015", "=UZ+0.0145"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 1.5,
+        "Length 1": "=W",
+        "Width": 0.029,
+        "Thickness": 0.003,
+        "Edge radius": 0.0012,
+        "Seed": 3,
+        "Edge wear": "=A*0.5",
+        "Knocks": "=A*0.3"
+      },
+      "materials": {
+        "Wood": {"choose": "=T", "from": ["Light oak edging", "Brown edging", "Light oak edging", "Black edging", "Black edging", "Black edging"]},
+        "End grain": {"choose": "=T", "from": ["Light oak edging", "Brown edging", "Light oak edging", "Black edging", "Black edging", "Black edging"]}
+      }
+    },
+    {
+      "name": "top left edging",
+      "at": ["=-(W/2-0.0015)", "=0.003-D/2", "=UZ+0.0145"],
+      "x": [0, 1, 0],
+      "y": [0, 0, 1],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 1.5,
+        "Length 1": "=D-0.006",
+        "Width": 0.029,
+        "Thickness": 0.003,
+        "Edge radius": 0.0012,
+        "Seed": 4,
+        "Edge wear": "=A*0.5",
+        "Knocks": "=A*0.3"
+      },
+      "materials": {
+        "Wood": {"choose": "=T", "from": ["Light oak edging", "Brown edging", "Light oak edging", "Black edging", "Black edging", "Black edging"]},
+        "End grain": {"choose": "=T", "from": ["Light oak edging", "Brown edging", "Light oak edging", "Black edging", "Black edging", "Black edging"]}
+      }
+    },
+    {
+      "name": "top right edging",
+      "at": ["=W/2-0.0015", "=0.003-D/2", "=UZ+0.0145"],
+      "x": [0, 1, 0],
+      "y": [0, 0, 1],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 1.5,
+        "Length 1": "=D-0.006",
+        "Width": 0.029,
+        "Thickness": 0.003,
+        "Edge radius": 0.0012,
+        "Seed": 6,
+        "Edge wear": "=A*0.5",
+        "Knocks": "=A*0.3"
+      },
+      "materials": {
+        "Wood": {"choose": "=T", "from": ["Light oak edging", "Brown edging", "Light oak edging", "Black edging", "Black edging", "Black edging"]},
+        "End grain": {"choose": "=T", "from": ["Light oak edging", "Brown edging", "Light oak edging", "Black edging", "Black edging", "Black edging"]}
+      }
+    },
+    {
+      "name": "left side",
+      "at": ["=-(OX-0.01025)", 0, 0.006],
+      "x": [0, 0, 1],
+      "y": [0, 1, 0],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 3.5,
+        "Length 1": "=UZ-0.006",
+        "Width": "=RY-FY",
+        "Thickness": 0.0205,
+        "Edge radius": 0.0025,
+        "Strips": 6,
+        "Seed": 11,
+        "Edge wear": "=A*0.4",
+        "Knocks": "=A*0.5"
+      },
+      "materials": {
+        "Wood": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "End grain": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]}
+      }
+    },
+    {
+      "name": "left front foot",
+      "at": ["=-(OX-0.01025)", "=-(RY-0.035)", 0.006],
+      "x": [1, 0, 0],
+      "y": [0, -1, 0],
+      "part": "Metal fastener",
+      "settings": {
+        "Length": 0.012,
+        "Shaft shape": "Round",
+        "Taper": 0,
+        "End 1": "Domed",
+        "Size 1": 0.019,
+        "Height 1": 0.006,
+        "End 2": "None",
+        "Seed": 3,
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Edge wear": "=A",
+        "Pitting": 0
+      },
+      "materials": {"Metal": "Black textured powder coat"}
+    },
+    {
+      "name": "left back foot",
+      "at": ["=-(OX-0.01025)", "=RY-0.035", 0.006],
+      "x": [1, 0, 0],
+      "y": [0, -1, 0],
+      "part": "Metal fastener",
+      "settings": {
+        "Length": 0.012,
+        "Shaft shape": "Round",
+        "Taper": 0,
+        "End 1": "Domed",
+        "Size 1": 0.019,
+        "Height 1": 0.006,
+        "End 2": "None",
+        "Seed": 3,
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Edge wear": "=A",
+        "Pitting": 0
+      },
+      "materials": {"Metal": "Black textured powder coat"}
+    },
+    {
+      "name": "right side",
+      "at": ["=OX-0.01025", 0, 0.006],
+      "x": [0, 0, 1],
+      "y": [0, 1, 0],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 3.5,
+        "Length 1": "=UZ-0.006",
+        "Width": "=RY-FY",
+        "Thickness": 0.0205,
+        "Edge radius": 0.0025,
+        "Strips": 6,
+        "Seed": 13,
+        "Edge wear": "=A*0.4",
+        "Knocks": "=A*0.5"
+      },
+      "materials": {
+        "Wood": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "End grain": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]}
+      }
+    },
+    {
+      "name": "right front foot",
+      "at": ["=OX-0.01025", "=-(RY-0.035)", 0.006],
+      "x": [1, 0, 0],
+      "y": [0, -1, 0],
+      "part": "Metal fastener",
+      "settings": {
+        "Length": 0.012,
+        "Shaft shape": "Round",
+        "Taper": 0,
+        "End 1": "Domed",
+        "Size 1": 0.019,
+        "Height 1": 0.006,
+        "End 2": "None",
+        "Seed": 3,
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Edge wear": "=A",
+        "Pitting": 0
+      },
+      "materials": {"Metal": "Black textured powder coat"}
+    },
+    {
+      "name": "right back foot",
+      "at": ["=OX-0.01025", "=RY-0.035", 0.006],
+      "x": [1, 0, 0],
+      "y": [0, -1, 0],
+      "part": "Metal fastener",
+      "settings": {
+        "Length": 0.012,
+        "Shaft shape": "Round",
+        "Taper": 0,
+        "End 1": "Domed",
+        "Size 1": 0.019,
+        "Height 1": 0.006,
+        "End 2": "None",
+        "Seed": 3,
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Edge wear": "=A",
+        "Pitting": 0
+      },
+      "materials": {"Metal": "Black textured powder coat"}
+    },
+    {
+      "name": "front rail 1",
+      "at": ["=-HW/2", "=FY+0.019+0.022", "=UZ-0.0095"],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 2,
+        "Length 1": "=HW",
+        "Width": 0.038,
+        "Thickness": 0.019,
+        "Edge radius": 0.0012,
+        "Seed": 40,
+        "Edge wear": "=A*0.4",
+        "Knocks": "=A*0.5"
+      },
+      "materials": {
+        "Wood": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "End grain": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]}
+      }
+    },
+    {
+      "name": "back rail 1",
+      "at": ["=-HW/2", "=RY-0.04", "=UZ-0.0095"],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 2,
+        "Length 1": "=HW",
+        "Width": 0.038,
+        "Thickness": 0.019,
+        "Edge radius": 0.0012,
+        "Seed": 50,
+        "Edge wear": "=A*0.4",
+        "Knocks": "=A*0.5"
+      },
+      "materials": {
+        "Wood": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "End grain": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]}
+      }
+    },
+    {
+      "name": "front rail 2",
+      "at": ["=-HW/2", "=FY+0.019+0.022", "=UZ-UH-0.002"],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 2,
+        "Length 1": "=HW",
+        "Width": 0.038,
+        "Thickness": 0.019,
+        "Edge radius": 0.0012,
+        "Seed": 41,
+        "Edge wear": "=A*0.4",
+        "Knocks": "=A*0.5"
+      },
+      "materials": {
+        "Wood": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "End grain": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]}
+      }
+    },
+    {
+      "name": "back rail 2",
+      "at": ["=-HW/2", "=RY-0.04", "=UZ-UH-0.002"],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 2,
+        "Length 1": "=HW",
+        "Width": 0.038,
+        "Thickness": 0.019,
+        "Edge radius": 0.0012,
+        "Seed": 51,
+        "Edge wear": "=A*0.4",
+        "Knocks": "=A*0.5"
+      },
+      "materials": {
+        "Wood": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "End grain": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]}
+      }
+    },
+    {
+      "name": "front rail 3",
+      "at": ["=-HW/2", "=FY+0.019+0.022", "=UZ-UH*2-0.002"],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 2,
+        "Length 1": "=HW",
+        "Width": 0.038,
+        "Thickness": 0.019,
+        "Edge radius": 0.0012,
+        "Seed": 42,
+        "Edge wear": "=A*0.4",
+        "Knocks": "=A*0.5"
+      },
+      "materials": {
+        "Wood": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "End grain": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]}
+      }
+    },
+    {
+      "name": "back rail 3",
+      "at": ["=-HW/2", "=RY-0.04", "=UZ-UH*2-0.002"],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 2,
+        "Length 1": "=HW",
+        "Width": 0.038,
+        "Thickness": 0.019,
+        "Edge radius": 0.0012,
+        "Seed": 52,
+        "Edge wear": "=A*0.4",
+        "Knocks": "=A*0.5"
+      },
+      "materials": {
+        "Wood": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "End grain": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]}
+      }
+    },
+    {
+      "repeat": {"count": 4},
+      "name": "front rail {n+3}",
+      "at": ["=-HW/2", "=FY+0.019+0.022", "=UZ-UH*{n+2}-0.002"],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 2,
+        "Length 1": "=HW",
+        "Width": 0.038,
+        "Thickness": 0.019,
+        "Edge radius": 0.0012,
+        "Seed": "{n+42}",
+        "Edge wear": "=A*0.4",
+        "Knocks": "=A*0.5"
+      },
+      "materials": {
+        "Wood": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "End grain": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]}
+      },
+      "show": "=1 if {n+2}<CN+1 else 0"
+    },
+    {
+      "repeat": {"count": 4},
+      "name": "back rail {n+3}",
+      "at": ["=-HW/2", "=RY-0.04", "=UZ-UH*{n+2}-0.002"],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 2,
+        "Length 1": "=HW",
+        "Width": 0.038,
+        "Thickness": 0.019,
+        "Edge radius": 0.0012,
+        "Seed": "{n+52}",
+        "Edge wear": "=A*0.4",
+        "Knocks": "=A*0.5"
+      },
+      "materials": {
+        "Wood": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "End grain": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]}
+      },
+      "show": "=1 if {n+2}<CN+1 else 0"
+    },
+    {
+      "name": "back",
+      "at": ["=-HW/2", "=RY-0.014", "=(UZ+0.072)/2"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 5,
+        "Length 1": "=HW",
+        "Width": "=UZ-0.072-0.001",
+        "Thickness": 0.006,
+        "Edge radius": 0.0006,
+        "Strips": 3,
+        "Seed": 21,
+        "Edge wear": "=A*0.4",
+        "Knocks": "=A*0.5"
+      },
+      "materials": {
+        "Wood": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "End grain": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]}
+      }
+    },
+    {
+      "name": "back bottom rail",
+      "at": ["=-HW/2", "=RY-0.012", 0.039],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 2,
+        "Length 1": "=HW",
+        "Width": 0.064,
+        "Thickness": 0.019,
+        "Edge radius": 0.0025,
+        "Seed": 22,
+        "Edge wear": "=A*0.4",
+        "Knocks": "=A*0.5"
+      },
+      "materials": {
+        "Wood": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "End grain": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]}
+      }
+    },
+    {
+      "name": "kick board",
+      "at": ["=-HW/2", "=FY+0.06", 0.033],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 2,
+        "Length 1": "=HW",
+        "Width": 0.054,
+        "Thickness": 0.019,
+        "Edge radius": 0.0025,
+        "Seed": 23,
+        "Edge wear": "=A*0.4",
+        "Knocks": "=A*0.5"
+      },
+      "materials": {
+        "Wood": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "End grain": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]}
+      }
+    },
+    {
+      "name": "drawer 1",
+      "at": [0, "=FY+0.0008-min(O1, RC)", "=UZ-UH"],
+      "part": "Drawer",
+      "settings": {
+        "Width": "=HW-0.004",
+        "Height": "=UH-0.004",
+        "Depth": "=DL",
+        "Side gap": 0.0115,
+        "Finger bevel": "=0.012 if abs(F)<0.5 else 0",
+        "Finger scoop": "=0.024 if abs(F-2)<0.5 else 0",
+        "Scoop width": 0.15,
+        "Seed": 101,
+        "Edge wear": "=A*0.5",
+        "Groove depth": "=0.012 if abs(F-1)<0.5 else 0"
+      },
+      "materials": {
+        "Front": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "Front end grain": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]},
+        "Box": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "Box end grain": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]},
+        "Bottom": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]}
+      }
+    },
+    {
+      "name": "drawer 1 left ball slide, cabinet",
+      "at": ["=-(HW/2)", "=FY+0.0008+0.019+0.001", "=UZ-UH+0.012+0.004"],
+      "part": "Ball slide",
+      "settings": {"Part": "Cabinet half", "Length": "=RL", "Open": "=min(O1, RC)", "Gap": 0.0133, "Left": true, "Seed": 100, "Edge wear": "=A"},
+      "materials": {"Metal": "Zinc-plated steel", "Balls": "Zinc-plated steel", "Plastic": "Black textured powder coat"},
+      "show": "=1-S"
+    },
+    {
+      "name": "drawer 1 left roller slide, cabinet",
+      "at": ["=-(HW/2)", "=FY+0.0008+0.019+0.001", "=UZ-UH+0.012"],
+      "part": "Drawer slide",
+      "settings": {"Part": "Cabinet half", "Length": "=RL", "Gap": 0.0133, "Left": true, "Seed": 100, "Edge wear": "=A"},
+      "materials": {"Metal": "White powder coat", "Roller": "White powder coat"},
+      "show": "=S"
+    },
+    {
+      "name": "drawer 1 left ball slide, drawer",
+      "at": ["=-(HW/2)", "=FY+0.0008+0.019+0.001-min(O1, RC)", "=UZ-UH+0.012+0.004"],
+      "part": "Ball slide",
+      "settings": {"Part": "Drawer half", "Length": "=RL", "Gap": 0.0133, "Left": true, "Seed": 100, "Edge wear": "=A"},
+      "materials": {"Metal": "Zinc-plated steel", "Balls": "Zinc-plated steel", "Plastic": "Black textured powder coat"},
+      "show": "=1-S"
+    },
+    {
+      "name": "drawer 1 left roller slide, drawer",
+      "at": ["=-(HW/2)", "=FY+0.0008+0.019+0.001-min(O1, RC)", "=UZ-UH+0.012"],
+      "part": "Drawer slide",
+      "settings": {"Part": "Drawer half", "Length": "=RL", "Gap": 0.0133, "Left": true, "Seed": 100, "Edge wear": "=A"},
+      "materials": {"Metal": "White powder coat", "Roller": "White powder coat"},
+      "show": "=S"
+    },
+    {
+      "name": "drawer 1 left pull",
+      "at": ["=-((HW-0.004)*0.27)", "=FY+0.0008-min(O1, RC)", "=UZ-UH+(UH-0.004)/2"],
+      "x": [1, 0, 0],
+      "y": [0, 0, -1],
+      "part": "Metal bar",
+      "settings": {
+        "Length": 0.096,
+        "Height": 0.03,
+        "Corner radius": 0.01,
+        "Bar width": 0.008,
+        "Seed": 105,
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Edge wear": "=A",
+        "Pitting": 0
+      },
+      "materials": {"Metal": "Black powder coat"},
+      "show": "=1 if abs(F-3)<0.5 else 0"
+    },
+    {
+      "name": "drawer 1 left knob",
+      "at": ["=-((HW-0.004)*0.27)", "=FY+0.0008-min(O1, RC)", "=UZ-UH+(UH-0.004)/2"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Turned part",
+      "settings": {
+        "Outline": {"curve": "Drawer knob"},
+        "Width": 0.038,
+        "Seed": 107,
+        "Turning marks": 0.05,
+        "Unevenness": 0,
+        "Out of round": 0,
+        "Knocks": "=A*0.3",
+        "Edge wear": "=A*0.5",
+        "Dirt": "=A*0.4"
+      },
+      "materials": {
+        "Sides": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "Ends": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]}
+      },
+      "show": "=1 if abs(F-4)<0.5 else 0"
+    },
+    {
+      "name": "drawer 1 right ball slide, cabinet",
+      "at": ["=HW/2", "=FY+0.0008+0.019+0.001", "=UZ-UH+0.012+0.004"],
+      "part": "Ball slide",
+      "settings": {"Part": "Cabinet half", "Length": "=RL", "Open": "=min(O1, RC)", "Gap": 0.0133, "Seed": 102, "Edge wear": "=A"},
+      "materials": {"Metal": "Zinc-plated steel", "Balls": "Zinc-plated steel", "Plastic": "Black textured powder coat"},
+      "show": "=1-S"
+    },
+    {
+      "name": "drawer 1 right roller slide, cabinet",
+      "at": ["=HW/2", "=FY+0.0008+0.019+0.001", "=UZ-UH+0.012"],
+      "part": "Drawer slide",
+      "settings": {"Part": "Cabinet half", "Length": "=RL", "Gap": 0.0133, "Seed": 102, "Edge wear": "=A"},
+      "materials": {"Metal": "White powder coat", "Roller": "White powder coat"},
+      "show": "=S"
+    },
+    {
+      "name": "drawer 1 right ball slide, drawer",
+      "at": ["=HW/2", "=FY+0.0008+0.019+0.001-min(O1, RC)", "=UZ-UH+0.012+0.004"],
+      "part": "Ball slide",
+      "settings": {"Part": "Drawer half", "Length": "=RL", "Gap": 0.0133, "Seed": 102, "Edge wear": "=A"},
+      "materials": {"Metal": "Zinc-plated steel", "Balls": "Zinc-plated steel", "Plastic": "Black textured powder coat"},
+      "show": "=1-S"
+    },
+    {
+      "name": "drawer 1 right roller slide, drawer",
+      "at": ["=HW/2", "=FY+0.0008+0.019+0.001-min(O1, RC)", "=UZ-UH+0.012"],
+      "part": "Drawer slide",
+      "settings": {"Part": "Drawer half", "Length": "=RL", "Gap": 0.0133, "Seed": 102, "Edge wear": "=A"},
+      "materials": {"Metal": "White powder coat", "Roller": "White powder coat"},
+      "show": "=S"
+    },
+    {
+      "name": "drawer 1 right pull",
+      "at": ["=(HW-0.004)*0.27", "=FY+0.0008-min(O1, RC)", "=UZ-UH+(UH-0.004)/2"],
+      "x": [1, 0, 0],
+      "y": [0, 0, -1],
+      "part": "Metal bar",
+      "settings": {
+        "Length": 0.096,
+        "Height": 0.03,
+        "Corner radius": 0.01,
+        "Bar width": 0.008,
+        "Seed": 107,
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Edge wear": "=A",
+        "Pitting": 0
+      },
+      "materials": {"Metal": "Black powder coat"},
+      "show": "=1 if abs(F-3)<0.5 else 0"
+    },
+    {
+      "name": "drawer 1 right knob",
+      "at": ["=(HW-0.004)*0.27", "=FY+0.0008-min(O1, RC)", "=UZ-UH+(UH-0.004)/2"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Turned part",
+      "settings": {
+        "Outline": {"curve": "Drawer knob"},
+        "Width": 0.038,
+        "Seed": 109,
+        "Turning marks": 0.05,
+        "Unevenness": 0,
+        "Out of round": 0,
+        "Knocks": "=A*0.3",
+        "Edge wear": "=A*0.5",
+        "Dirt": "=A*0.4"
+      },
+      "materials": {
+        "Sides": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "Ends": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]}
+      },
+      "show": "=1 if abs(F-4)<0.5 else 0"
+    },
+    {
+      "name": "drawer 2",
+      "at": [0, "=FY+0.0008-min(O2, RC)", "=UZ-UH*2"],
+      "part": "Drawer",
+      "settings": {
+        "Width": "=HW-0.004",
+        "Height": "=UH-0.004",
+        "Depth": "=DL",
+        "Side gap": 0.0115,
+        "Finger bevel": "=0.012 if abs(F)<0.5 else 0",
+        "Finger scoop": "=0.024 if abs(F-2)<0.5 else 0",
+        "Scoop width": 0.15,
+        "Seed": 121,
+        "Edge wear": "=A*0.5",
+        "Groove depth": "=0.012 if abs(F-1)<0.5 else 0"
+      },
+      "materials": {
+        "Front": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "Front end grain": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]},
+        "Box": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "Box end grain": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]},
+        "Bottom": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]}
+      }
+    },
+    {
+      "name": "drawer 2 left ball slide, cabinet",
+      "at": ["=-(HW/2)", "=FY+0.0008+0.019+0.001", "=UZ-UH*2+0.012+0.004"],
+      "part": "Ball slide",
+      "settings": {"Part": "Cabinet half", "Length": "=RL", "Open": "=min(O2, RC)", "Gap": 0.0133, "Left": true, "Seed": 120, "Edge wear": "=A"},
+      "materials": {"Metal": "Zinc-plated steel", "Balls": "Zinc-plated steel", "Plastic": "Black textured powder coat"},
+      "show": "=1-S"
+    },
+    {
+      "name": "drawer 2 left roller slide, cabinet",
+      "at": ["=-(HW/2)", "=FY+0.0008+0.019+0.001", "=UZ-UH*2+0.012"],
+      "part": "Drawer slide",
+      "settings": {"Part": "Cabinet half", "Length": "=RL", "Gap": 0.0133, "Left": true, "Seed": 120, "Edge wear": "=A"},
+      "materials": {"Metal": "White powder coat", "Roller": "White powder coat"},
+      "show": "=S"
+    },
+    {
+      "name": "drawer 2 left ball slide, drawer",
+      "at": ["=-(HW/2)", "=FY+0.0008+0.019+0.001-min(O2, RC)", "=UZ-UH*2+0.012+0.004"],
+      "part": "Ball slide",
+      "settings": {"Part": "Drawer half", "Length": "=RL", "Gap": 0.0133, "Left": true, "Seed": 120, "Edge wear": "=A"},
+      "materials": {"Metal": "Zinc-plated steel", "Balls": "Zinc-plated steel", "Plastic": "Black textured powder coat"},
+      "show": "=1-S"
+    },
+    {
+      "name": "drawer 2 left roller slide, drawer",
+      "at": ["=-(HW/2)", "=FY+0.0008+0.019+0.001-min(O2, RC)", "=UZ-UH*2+0.012"],
+      "part": "Drawer slide",
+      "settings": {"Part": "Drawer half", "Length": "=RL", "Gap": 0.0133, "Left": true, "Seed": 120, "Edge wear": "=A"},
+      "materials": {"Metal": "White powder coat", "Roller": "White powder coat"},
+      "show": "=S"
+    },
+    {
+      "name": "drawer 2 left pull",
+      "at": ["=-((HW-0.004)*0.27)", "=FY+0.0008-min(O2, RC)", "=UZ-UH*2+(UH-0.004)/2"],
+      "x": [1, 0, 0],
+      "y": [0, 0, -1],
+      "part": "Metal bar",
+      "settings": {
+        "Length": 0.096,
+        "Height": 0.03,
+        "Corner radius": 0.01,
+        "Bar width": 0.008,
+        "Seed": 125,
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Edge wear": "=A",
+        "Pitting": 0
+      },
+      "materials": {"Metal": "Black powder coat"},
+      "show": "=1 if abs(F-3)<0.5 else 0"
+    },
+    {
+      "name": "drawer 2 left knob",
+      "at": ["=-((HW-0.004)*0.27)", "=FY+0.0008-min(O2, RC)", "=UZ-UH*2+(UH-0.004)/2"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Turned part",
+      "settings": {
+        "Outline": {"curve": "Drawer knob"},
+        "Width": 0.038,
+        "Seed": 127,
+        "Turning marks": 0.05,
+        "Unevenness": 0,
+        "Out of round": 0,
+        "Knocks": "=A*0.3",
+        "Edge wear": "=A*0.5",
+        "Dirt": "=A*0.4"
+      },
+      "materials": {
+        "Sides": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "Ends": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]}
+      },
+      "show": "=1 if abs(F-4)<0.5 else 0"
+    },
+    {
+      "name": "drawer 2 right ball slide, cabinet",
+      "at": ["=HW/2", "=FY+0.0008+0.019+0.001", "=UZ-UH*2+0.012+0.004"],
+      "part": "Ball slide",
+      "settings": {"Part": "Cabinet half", "Length": "=RL", "Open": "=min(O2, RC)", "Gap": 0.0133, "Seed": 122, "Edge wear": "=A"},
+      "materials": {"Metal": "Zinc-plated steel", "Balls": "Zinc-plated steel", "Plastic": "Black textured powder coat"},
+      "show": "=1-S"
+    },
+    {
+      "name": "drawer 2 right roller slide, cabinet",
+      "at": ["=HW/2", "=FY+0.0008+0.019+0.001", "=UZ-UH*2+0.012"],
+      "part": "Drawer slide",
+      "settings": {"Part": "Cabinet half", "Length": "=RL", "Gap": 0.0133, "Seed": 122, "Edge wear": "=A"},
+      "materials": {"Metal": "White powder coat", "Roller": "White powder coat"},
+      "show": "=S"
+    },
+    {
+      "name": "drawer 2 right ball slide, drawer",
+      "at": ["=HW/2", "=FY+0.0008+0.019+0.001-min(O2, RC)", "=UZ-UH*2+0.012+0.004"],
+      "part": "Ball slide",
+      "settings": {"Part": "Drawer half", "Length": "=RL", "Gap": 0.0133, "Seed": 122, "Edge wear": "=A"},
+      "materials": {"Metal": "Zinc-plated steel", "Balls": "Zinc-plated steel", "Plastic": "Black textured powder coat"},
+      "show": "=1-S"
+    },
+    {
+      "name": "drawer 2 right roller slide, drawer",
+      "at": ["=HW/2", "=FY+0.0008+0.019+0.001-min(O2, RC)", "=UZ-UH*2+0.012"],
+      "part": "Drawer slide",
+      "settings": {"Part": "Drawer half", "Length": "=RL", "Gap": 0.0133, "Seed": 122, "Edge wear": "=A"},
+      "materials": {"Metal": "White powder coat", "Roller": "White powder coat"},
+      "show": "=S"
+    },
+    {
+      "name": "drawer 2 right pull",
+      "at": ["=(HW-0.004)*0.27", "=FY+0.0008-min(O2, RC)", "=UZ-UH*2+(UH-0.004)/2"],
+      "x": [1, 0, 0],
+      "y": [0, 0, -1],
+      "part": "Metal bar",
+      "settings": {
+        "Length": 0.096,
+        "Height": 0.03,
+        "Corner radius": 0.01,
+        "Bar width": 0.008,
+        "Seed": 127,
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Edge wear": "=A",
+        "Pitting": 0
+      },
+      "materials": {"Metal": "Black powder coat"},
+      "show": "=1 if abs(F-3)<0.5 else 0"
+    },
+    {
+      "name": "drawer 2 right knob",
+      "at": ["=(HW-0.004)*0.27", "=FY+0.0008-min(O2, RC)", "=UZ-UH*2+(UH-0.004)/2"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Turned part",
+      "settings": {
+        "Outline": {"curve": "Drawer knob"},
+        "Width": 0.038,
+        "Seed": 129,
+        "Turning marks": 0.05,
+        "Unevenness": 0,
+        "Out of round": 0,
+        "Knocks": "=A*0.3",
+        "Edge wear": "=A*0.5",
+        "Dirt": "=A*0.4"
+      },
+      "materials": {
+        "Sides": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "Ends": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]}
+      },
+      "show": "=1 if abs(F-4)<0.5 else 0"
+    },
+    {
+      "repeat": {"each": ["a"], "rows": [[141], [161], [181], [201]]},
+      "name": "drawer {n+2}",
+      "at": [0, "=FY+0.0008-min(O{n+2}, RC)", "=UZ-UH*{n+2}"],
+      "part": "Drawer",
+      "settings": {
+        "Width": "=HW-0.004",
+        "Height": "=UH-0.004",
+        "Depth": "=DL",
+        "Side gap": 0.0115,
+        "Finger bevel": "=0.012 if abs(F)<0.5 else 0",
+        "Finger scoop": "=0.024 if abs(F-2)<0.5 else 0",
+        "Scoop width": 0.15,
+        "Seed": "{a}",
+        "Edge wear": "=A*0.5",
+        "Groove depth": "=0.012 if abs(F-1)<0.5 else 0"
+      },
+      "materials": {
+        "Front": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "Front end grain": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]},
+        "Box": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "Box end grain": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]},
+        "Bottom": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]}
+      },
+      "show": "=1 if {n+1}<CN else 0"
+    },
+    {
+      "repeat": {"each": ["a"], "rows": [[140], [160], [180], [200]]},
+      "name": "drawer {n+2} left ball slide, cabinet",
+      "at": ["=-(HW/2)", "=FY+0.0008+0.019+0.001", "=UZ-UH*{n+2}+0.012+0.004"],
+      "part": "Ball slide",
+      "settings": {"Part": "Cabinet half", "Length": "=RL", "Open": "=min(O{n+2}, RC)", "Gap": 0.0133, "Left": true, "Seed": "{a}", "Edge wear": "=A"},
+      "materials": {"Metal": "Zinc-plated steel", "Balls": "Zinc-plated steel", "Plastic": "Black textured powder coat"},
+      "show": "=(1 if {n+1}<CN else 0)*(1-S)"
+    },
+    {
+      "repeat": {"each": ["a"], "rows": [[140], [160], [180], [200]]},
+      "name": "drawer {n+2} left roller slide, cabinet",
+      "at": ["=-(HW/2)", "=FY+0.0008+0.019+0.001", "=UZ-UH*{n+2}+0.012"],
+      "part": "Drawer slide",
+      "settings": {"Part": "Cabinet half", "Length": "=RL", "Gap": 0.0133, "Left": true, "Seed": "{a}", "Edge wear": "=A"},
+      "materials": {"Metal": "White powder coat", "Roller": "White powder coat"},
+      "show": "=(1 if {n+1}<CN else 0)*S"
+    },
+    {
+      "repeat": {"each": ["a"], "rows": [[140], [160], [180], [200]]},
+      "name": "drawer {n+2} left ball slide, drawer",
+      "at": ["=-(HW/2)", "=FY+0.0008+0.019+0.001-min(O{n+2}, RC)", "=UZ-UH*{n+2}+0.012+0.004"],
+      "part": "Ball slide",
+      "settings": {"Part": "Drawer half", "Length": "=RL", "Gap": 0.0133, "Left": true, "Seed": "{a}", "Edge wear": "=A"},
+      "materials": {"Metal": "Zinc-plated steel", "Balls": "Zinc-plated steel", "Plastic": "Black textured powder coat"},
+      "show": "=(1 if {n+1}<CN else 0)*(1-S)"
+    },
+    {
+      "repeat": {"each": ["a"], "rows": [[140], [160], [180], [200]]},
+      "name": "drawer {n+2} left roller slide, drawer",
+      "at": ["=-(HW/2)", "=FY+0.0008+0.019+0.001-min(O{n+2}, RC)", "=UZ-UH*{n+2}+0.012"],
+      "part": "Drawer slide",
+      "settings": {"Part": "Drawer half", "Length": "=RL", "Gap": 0.0133, "Left": true, "Seed": "{a}", "Edge wear": "=A"},
+      "materials": {"Metal": "White powder coat", "Roller": "White powder coat"},
+      "show": "=(1 if {n+1}<CN else 0)*S"
+    },
+    {
+      "repeat": {"each": ["a"], "rows": [[145], [165], [185], [205]]},
+      "name": "drawer {n+2} left pull",
+      "at": ["=-((HW-0.004)*0.27)", "=FY+0.0008-min(O{n+2}, RC)", "=UZ-UH*{n+2}+(UH-0.004)/2"],
+      "x": [1, 0, 0],
+      "y": [0, 0, -1],
+      "part": "Metal bar",
+      "settings": {
+        "Length": 0.096,
+        "Height": 0.03,
+        "Corner radius": 0.01,
+        "Bar width": 0.008,
+        "Seed": "{a}",
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Edge wear": "=A",
+        "Pitting": 0
+      },
+      "materials": {"Metal": "Black powder coat"},
+      "show": "=(1 if {n+1}<CN else 0)*(1 if abs(F-3)<0.5 else 0)"
+    },
+    {
+      "repeat": {"each": ["a"], "rows": [[147], [167], [187], [207]]},
+      "name": "drawer {n+2} left knob",
+      "at": ["=-((HW-0.004)*0.27)", "=FY+0.0008-min(O{n+2}, RC)", "=UZ-UH*{n+2}+(UH-0.004)/2"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Turned part",
+      "settings": {
+        "Outline": {"curve": "Drawer knob"},
+        "Width": 0.038,
+        "Seed": "{a}",
+        "Turning marks": 0.05,
+        "Unevenness": 0,
+        "Out of round": 0,
+        "Knocks": "=A*0.3",
+        "Edge wear": "=A*0.5",
+        "Dirt": "=A*0.4"
+      },
+      "materials": {
+        "Sides": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "Ends": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]}
+      },
+      "show": "=(1 if {n+1}<CN else 0)*(1 if abs(F-4)<0.5 else 0)"
+    },
+    {
+      "repeat": {"each": ["a"], "rows": [[142], [162], [182], [202]]},
+      "name": "drawer {n+2} right ball slide, cabinet",
+      "at": ["=HW/2", "=FY+0.0008+0.019+0.001", "=UZ-UH*{n+2}+0.012+0.004"],
+      "part": "Ball slide",
+      "settings": {"Part": "Cabinet half", "Length": "=RL", "Open": "=min(O{n+2}, RC)", "Gap": 0.0133, "Seed": "{a}", "Edge wear": "=A"},
+      "materials": {"Metal": "Zinc-plated steel", "Balls": "Zinc-plated steel", "Plastic": "Black textured powder coat"},
+      "show": "=(1 if {n+1}<CN else 0)*(1-S)"
+    },
+    {
+      "repeat": {"each": ["a"], "rows": [[142], [162], [182], [202]]},
+      "name": "drawer {n+2} right roller slide, cabinet",
+      "at": ["=HW/2", "=FY+0.0008+0.019+0.001", "=UZ-UH*{n+2}+0.012"],
+      "part": "Drawer slide",
+      "settings": {"Part": "Cabinet half", "Length": "=RL", "Gap": 0.0133, "Seed": "{a}", "Edge wear": "=A"},
+      "materials": {"Metal": "White powder coat", "Roller": "White powder coat"},
+      "show": "=(1 if {n+1}<CN else 0)*S"
+    },
+    {
+      "repeat": {"each": ["a"], "rows": [[142], [162], [182], [202]]},
+      "name": "drawer {n+2} right ball slide, drawer",
+      "at": ["=HW/2", "=FY+0.0008+0.019+0.001-min(O{n+2}, RC)", "=UZ-UH*{n+2}+0.012+0.004"],
+      "part": "Ball slide",
+      "settings": {"Part": "Drawer half", "Length": "=RL", "Gap": 0.0133, "Seed": "{a}", "Edge wear": "=A"},
+      "materials": {"Metal": "Zinc-plated steel", "Balls": "Zinc-plated steel", "Plastic": "Black textured powder coat"},
+      "show": "=(1 if {n+1}<CN else 0)*(1-S)"
+    },
+    {
+      "repeat": {"each": ["a"], "rows": [[142], [162], [182], [202]]},
+      "name": "drawer {n+2} right roller slide, drawer",
+      "at": ["=HW/2", "=FY+0.0008+0.019+0.001-min(O{n+2}, RC)", "=UZ-UH*{n+2}+0.012"],
+      "part": "Drawer slide",
+      "settings": {"Part": "Drawer half", "Length": "=RL", "Gap": 0.0133, "Seed": "{a}", "Edge wear": "=A"},
+      "materials": {"Metal": "White powder coat", "Roller": "White powder coat"},
+      "show": "=(1 if {n+1}<CN else 0)*S"
+    },
+    {
+      "repeat": {"each": ["a"], "rows": [[147], [167], [187], [207]]},
+      "name": "drawer {n+2} right pull",
+      "at": ["=(HW-0.004)*0.27", "=FY+0.0008-min(O{n+2}, RC)", "=UZ-UH*{n+2}+(UH-0.004)/2"],
+      "x": [1, 0, 0],
+      "y": [0, 0, -1],
+      "part": "Metal bar",
+      "settings": {
+        "Length": 0.096,
+        "Height": 0.03,
+        "Corner radius": 0.01,
+        "Bar width": 0.008,
+        "Seed": "{a}",
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Edge wear": "=A",
+        "Pitting": 0
+      },
+      "materials": {"Metal": "Black powder coat"},
+      "show": "=(1 if {n+1}<CN else 0)*(1 if abs(F-3)<0.5 else 0)"
+    },
+    {
+      "repeat": {"each": ["a"], "rows": [[149], [169], [189], [209]]},
+      "name": "drawer {n+2} right knob",
+      "at": ["=(HW-0.004)*0.27", "=FY+0.0008-min(O{n+2}, RC)", "=UZ-UH*{n+2}+(UH-0.004)/2"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Turned part",
+      "settings": {
+        "Outline": {"curve": "Drawer knob"},
+        "Width": 0.038,
+        "Seed": "{a}",
+        "Turning marks": 0.05,
+        "Unevenness": 0,
+        "Out of round": 0,
+        "Knocks": "=A*0.3",
+        "Edge wear": "=A*0.5",
+        "Dirt": "=A*0.4"
+      },
+      "materials": {
+        "Sides": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "Ends": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]}
+      },
+      "show": "=(1 if {n+1}<CN else 0)*(1 if abs(F-4)<0.5 else 0)"
+    }
+  ],
+  "ready_made": [
+    {"name": "Dorm dresser"},
+    {"name": "Dorm dresser open", "settings": {"Drawer 1 open": 0.36, "Drawer 2 open": 0.16}},
+    {"name": "Dorm dresser with grooves", "settings": {"Drawer fronts": 1}},
+    {"name": "Dorm dresser with scoops", "settings": {"Drawer fronts": 2, "Wood colour": 1, "Top finish": 2}},
+    {"name": "Dorm dresser with pulls", "settings": {"Drawer fronts": 3, "Wood colour": 1, "Top finish": 4}},
+    {"name": "Dorm dresser with knobs", "settings": {"Drawer fronts": 4, "Wood colour": 2, "Top finish": 1}},
+    {"name": "Dorm dresser tall", "settings": {"Height": 1.016, "Drawers": 5}}
+  ]
+}

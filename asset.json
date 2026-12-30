@@ -1,10 +1,10 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.3.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.4.0/asset.schema.json",
   "schema": 1,
   "name": "dorm-dresser",
   "title": "Dorm dresser",
   "description": "An adjustable university dorm dresser for Blender, in oak with a laminate top, five kinds of drawer front and drawers that open.",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "type": "assembly",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/dorm-dresser",
@@ -26,6 +26,7 @@
       "StoryUniverseStudio/zinc-plated-steel": "1.0.0"
     },
     "build": {
+      "StoryUniverseStudio/asset-format": "1.4.0",
       "StoryUniverseStudio/ball-slide": "1.0.0",
       "StoryUniverseStudio/drawer": "1.1.0",
       "StoryUniverseStudio/drawer-slide": "1.0.0",
@@ -39,6 +40,7 @@
       "StoryUniverseStudio/zinc-plated-steel": "1.0.0"
     }
   },
+  "recipes": ["Dorm dresser.json"],
   "interface": {
     "offers": [
       {
@@ -155,93 +157,6 @@
           },
           {"name": "Shown", "type": "integer", "default": 1, "min": 0, "max": 1, "description": "0 hides all of it"}
         ]
-      }
-    ],
-    "ready_made": [
-      {"file": "Dorm dresser - Hero.blend", "level": "Hero", "items": [{"name": "Dorm dresser", "size": [0.762, 0.508, 0.762]}]},
-      {"file": "Dorm dresser - Standard.blend", "level": "Standard", "items": [{"name": "Dorm dresser", "size": [0.762, 0.508, 0.762]}]},
-      {"file": "Dorm dresser open - Hero.blend", "level": "Hero", "items": [{"name": "Dorm dresser open", "size": [0.762, 0.8552, 0.762]}]},
-      {"file": "Dorm dresser tall - Hero.blend", "level": "Hero", "items": [{"name": "Dorm dresser tall", "size": [0.762, 0.508, 1.016]}]},
-      {"file": "Dorm dresser - Background.blend", "level": "Background", "items": [{"name": "Dorm dresser", "size": [0.762, 0.508, 0.762]}]},
-      {
-        "file": "Dorm dresser open - Standard.blend",
-        "level": "Standard",
-        "items": [{"name": "Dorm dresser open", "size": [0.762, 0.8552, 0.762]}]
-      },
-      {
-        "file": "Dorm dresser tall - Standard.blend",
-        "level": "Standard",
-        "items": [{"name": "Dorm dresser tall", "size": [0.762, 0.508, 1.016]}]
-      },
-      {
-        "file": "Dorm dresser open - Background.blend",
-        "level": "Background",
-        "items": [{"name": "Dorm dresser open", "size": [0.762, 0.8552, 0.762]}]
-      },
-      {
-        "file": "Dorm dresser tall - Background.blend",
-        "level": "Background",
-        "items": [{"name": "Dorm dresser tall", "size": [0.762, 0.508, 1.016]}]
-      },
-      {
-        "file": "Dorm dresser with knobs - Hero.blend",
-        "level": "Hero",
-        "items": [{"name": "Dorm dresser with knobs", "size": [0.762, 0.5218, 0.762]}]
-      },
-      {
-        "file": "Dorm dresser with pulls - Hero.blend",
-        "level": "Hero",
-        "items": [{"name": "Dorm dresser with pulls", "size": [0.762, 0.5292, 0.762]}]
-      },
-      {
-        "file": "Dorm dresser with scoops - Hero.blend",
-        "level": "Hero",
-        "items": [{"name": "Dorm dresser with scoops", "size": [0.762, 0.508, 0.762]}]
-      },
-      {
-        "file": "Dorm dresser with grooves - Hero.blend",
-        "level": "Hero",
-        "items": [{"name": "Dorm dresser with grooves", "size": [0.762, 0.508, 0.762]}]
-      },
-      {
-        "file": "Dorm dresser with knobs - Standard.blend",
-        "level": "Standard",
-        "items": [{"name": "Dorm dresser with knobs", "size": [0.762, 0.5218, 0.762]}]
-      },
-      {
-        "file": "Dorm dresser with pulls - Standard.blend",
-        "level": "Standard",
-        "items": [{"name": "Dorm dresser with pulls", "size": [0.762, 0.5291, 0.762]}]
-      },
-      {
-        "file": "Dorm dresser with scoops - Standard.blend",
-        "level": "Standard",
-        "items": [{"name": "Dorm dresser with scoops", "size": [0.762, 0.508, 0.762]}]
-      },
-      {
-        "file": "Dorm dresser with grooves - Standard.blend",
-        "level": "Standard",
-        "items": [{"name": "Dorm dresser with grooves", "size": [0.762, 0.508, 0.762]}]
-      },
-      {
-        "file": "Dorm dresser with knobs - Background.blend",
-        "level": "Background",
-        "items": [{"name": "Dorm dresser with knobs", "size": [0.762, 0.5218, 0.762]}]
-      },
-      {
-        "file": "Dorm dresser with pulls - Background.blend",
-        "level": "Background",
-        "items": [{"name": "Dorm dresser with pulls", "size": [0.762, 0.5291, 0.762]}]
-      },
-      {
-        "file": "Dorm dresser with scoops - Background.blend",
-        "level": "Background",
-        "items": [{"name": "Dorm dresser with scoops", "size": [0.762, 0.508, 0.762]}]
-      },
-      {
-        "file": "Dorm dresser with grooves - Background.blend",
-        "level": "Background",
-        "items": [{"name": "Dorm dresser with grooves", "size": [0.762, 0.508, 0.762]}]
       }
     ]
   }
